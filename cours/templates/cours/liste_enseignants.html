@@ -1,0 +1,43 @@
+{% extends 'cours/base.html' %}
+
+{% block content %}
+
+<h2>Liste des enseignants</h2>
+
+<a href="{% url 'ajouter_enseignant' %}">
+<button>Ajouter un enseignant</button>
+</a>
+
+<table>
+
+<tr>
+<th>Nom</th>
+<th>Spécialité</th>
+<th>Actions</th>
+</tr>
+
+{% for e in enseignants %}
+
+<tr>
+
+<td>{{ e.nom }}</td>
+<td>{{ e.specialite }}</td>
+
+<td>
+
+<button>Modifier</button>
+</a>
+
+<a href="{% url 'supprimer_enseignant' e.id %}">
+<button class="btn-delete">Supprimer</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

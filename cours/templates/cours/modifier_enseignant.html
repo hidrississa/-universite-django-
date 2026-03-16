@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modifier enseignant</title>
+</head>
+
+<body>
+
+<h1>Modifier un enseignant</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">Modifier</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'liste_enseignants' %}">Retour à la liste des enseignants</a>
+
+</body>
+</html>
